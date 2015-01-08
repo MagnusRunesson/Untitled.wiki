@@ -25,10 +25,10 @@ dataend (=...)      | (...)                 |
 --------------------+-----------------------+
 
                     .-----------------------.
-    A M I G A       |   EXE structure       |
+    A M I G A       |   FILE structure      |
 --------------------+-----------------------+
 exebegin (=0)       | Untitled.exe:         |
-                    | -Allocates memory and |
+                    | Allocates memory and  |
                     | loads/launches Main   |
                     | Launchable from CLI   |
                     | and workbench         |
