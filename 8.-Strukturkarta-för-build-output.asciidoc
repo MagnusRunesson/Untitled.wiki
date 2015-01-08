@@ -1,9 +1,9 @@
 Karta över hur build-output kommer att se ut för de olika målplattformarna
 
-                    .-----------------------.
-    A M I G A       |   ADF structure       |
---------------------+-----------------------+
-bootblockbegin (=0) | Bootblock:            |
+                    .-----------------------. 
+    A M I G A       |   ADF structure       | 
+--------------------+-----------------------+ 
+bootblockbegin (=0) | Bootblock:            | 
                     | Allocates memory and  |
                     | loads/launches Main   |
 bootblockend (=2)   | (bootblock.s)         |
@@ -20,6 +20,31 @@ workmemend (=...)   | and sound             |
 databegin (=...)    | Data:                 |
                     | Data stored on floppy |
                     | discs                 |
+                    | (incbin)              |
+dataend (=...)      | (...)                 |
+--------------------+-----------------------+
+
+                    .-----------------------.
+    A M I G A       |   EXE structure       |
+--------------------+-----------------------+
+exebegin (=0)       | Untitled.exe:         |
+                    | -Allocates memory and |
+                    | loads/launches Main   |
+                    | Launchable from CLI   |
+                    | and workbench         |
+exeend (=...)       | (exe.s)               |
+--------------------+-----------------------|
+mainbegin (=0)      | Untitled.main:        |
+                    | main code, copperlist |
+                    | (main.s)              |
+mainend (=...)      | (...)                 |
+--------------------+-----------------------+
+workmembegin (=...) | Working memory:       |
+                    | variables, maps, gfx, |
+workmemend (=...)   | and sound             |
+--------------------+-----------------------+
+databegin (=0)      | Untitled.data:        |
+                    | Data stored in file   |
                     | (incbin)              |
 dataend (=...)      | (...)                 |
 --------------------+-----------------------+
